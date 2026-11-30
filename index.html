@@ -1,0 +1,672 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vedanta Health Studio | Kanchrapara's Premier Fitness &amp; Wellness Studio</title>
+  <meta name="description" content="Vedanta Health Studio, Kanchrapara (4.7★ · 337 Reviews). Gym, Personal Training, Weight Loss, Yoga, Zumba, CrossFit &amp; Diet Consultation at Jora Mandir, 244/A KGR Path.">
+  <meta name="theme-color" content="#f2f7fa">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@500;600;700&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <!-- Scroll progress indicator -->
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Ambient crystal light backdrop -->
+  <div class="crystal-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="crystal-grid"></div>
+  </div>
+
+  <!-- Floating Crystal Navigation -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner container">
+      <a href="#top" class="brand" aria-label="Vedanta Health Studio Home">
+        <span class="brand-emblem" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="20" cy="20" r="18.5" stroke="url(#vedantaGrad)" stroke-width="2" fill="rgba(255,255,255,0.75)"/>
+            <path d="M20 9C15 14 14 20 20 27C26 20 25 14 20 9Z" fill="url(#vedantaGrad)" opacity="0.22"/>
+            <path d="M20 11C16.8 14.5 16.5 19.5 20 25.5C23.5 19.5 23.2 14.5 20 11Z" stroke="#059669" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M12.5 24.5C15.5 24.5 18 26.2 20 29C22 26.2 24.5 24.5 27.5 24.5" stroke="#0284c7" stroke-width="1.8" stroke-linecap="round"/>
+            <circle cx="20" cy="15.5" r="2" fill="#059669"/>
+            <defs>
+              <linearGradient id="vedantaGrad" x1="4" y1="4" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#059669"/>
+                <stop offset="1" stop-color="#0ea5e9"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>VEDANTA</strong>
+          <small>Health Studio · Kanchrapara</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#offers">2027 Offers</a>
+        <a href="#finder">Plan Finder</a>
+        <a href="#programs">Programs</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#faq">Q&amp;A</a>
+        <a href="#visit">Location</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="tel:+918100478230" class="btn btn-ghost btn-sm hide-mobile">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          81004 78230
+        </a>
+        <button type="button" class="btn btn-primary btn-sm" command="show-modal" commandfor="admission-dialog">
+          Join Now
+        </button>
+        <button type="button" class="mobile-menu-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobile-nav" hidden>
+      <a href="#offers">2027 Offers</a>
+      <a href="#finder">Plan Finder</a>
+      <a href="#programs">Programs</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#faq">Q&amp;A</a>
+      <a href="#visit">Location</a>
+      <a href="tel:+918100478230" class="mobile-call">Call 81004 78230</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero container">
+      <div class="hero-content">
+        <div class="hero-badges">
+          <span class="crystal-pill status-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            Open Now · Closes 10 PM
+          </span>
+          <a href="#reviews" class="crystal-pill rating-pill">
+            <span class="star-icon" aria-hidden="true">★</span>
+            <strong>4.7</strong>
+            <span>(337 Google Reviews)</span>
+          </a>
+        </div>
+
+        <h1 class="hero-title">
+          Don’t Just Make Resolutions.<br>
+          <span class="gradient-text">Make Transformations.</span>
+        </h1>
+
+        <p class="hero-subtitle">
+          Welcome to <strong>Vedanta Health Studio, Kanchrapara</strong> — a crystal-clean, sunlit fitness sanctuary at Jora Mandir combining modern strength equipment, certified personal coaching, Yoga, Zumba &amp; CrossFit.
+        </p>
+
+        <div class="hero-cta-row">
+          <button type="button" class="btn btn-primary btn-lg shimmer-btn" command="show-modal" commandfor="admission-dialog">
+            Claim 2027 New Year Offer
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+          <a href="tel:+916289889115" class="btn btn-crystal btn-lg">
+            Call 062898 89115
+          </a>
+        </div>
+
+        <div class="hero-metrics">
+          <div class="metric-chip crystal-card">
+            <span class="metric-val">4.7★</span>
+            <span class="metric-label">337+ Local Reviews</span>
+          </div>
+          <div class="metric-chip crystal-card">
+            <span class="metric-val">10+</span>
+            <span class="metric-label">Fitness Disciplines</span>
+          </div>
+          <div class="metric-chip crystal-card">
+            <span class="metric-val">10 PM</span>
+            <span class="metric-label">Daily Closing</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="crystal-frame hero-photo-card" data-crystal>
+          <img
+            src="assets/hero-lifter.jpg"
+            alt="Focused athlete performing a barbell deadlift in a bright, sunlit crystal-clean fitness studio"
+            width="1200"
+            height="800"
+            fetchpriority="high"
+            decoding="async"
+          >
+          <div class="crystal-caption">
+            <div class="caption-badge">Train Hard · Stay Strong</div>
+            <p>KGR Path, Jora Mandir · Kanchrapara</p>
+          </div>
+        </div>
+
+        <div class="floating-crystal-stat crystal-card">
+          <span class="stat-eyebrow">Christmas &amp; New Year 2027</span>
+          <strong>Starts at ₹2,999/-</strong>
+          <small>Limited Period Admission Offer</small>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2027 Special Offer Section -->
+    <section id="offers" class="section container">
+      <div class="section-header reveal">
+        <span class="section-tag">Limited Period Offer · 2027</span>
+        <h2>Christmas &amp; New Year <span class="gradient-text">Special Offer 2027</span></h2>
+        <p class="bengali-lead" lang="bn">2027 শুরু হোক আপনার Fitness Transformation দিয়ে! — আজই Admission Complete করুন!</p>
+        <p class="section-desc">Train Hard. Stay Strong. Become Better! Lock in crystal-clear membership pricing with zero hidden fees.</p>
+      </div>
+
+      <div class="pricing-grid">
+        <!-- 3 Months -->
+        <article class="crystal-card pricing-card reveal" data-crystal>
+          <div class="plan-head">
+            <span class="plan-badge">Starter Kickoff</span>
+            <h3>3 Months</h3>
+            <p class="plan-sub">Ideal for building your daily workout habit</p>
+          </div>
+          <div class="plan-price">
+            <span class="currency">₹</span>2,999<span class="slash">/-</span>
+          </div>
+          <ul class="plan-features">
+            <li>Full Gym &amp; Strength Floor Access</li>
+            <li>General Trainer Guidance</li>
+            <li>Cardio, Gym Ball &amp; Mobility Zone</li>
+            <li>Positive, Airy Workout Environment</li>
+          </ul>
+          <button type="button" class="btn btn-crystal btn-full" data-plan="3 Months – ₹2,999/-" command="show-modal" commandfor="admission-dialog">
+            Choose 3 Months
+          </button>
+        </article>
+
+        <!-- 6 Months (Popular) -->
+        <article class="crystal-card pricing-card pricing-featured reveal" data-crystal>
+          <div class="featured-ribbon">Most Popular Transformation</div>
+          <div class="plan-head">
+            <span class="plan-badge">Best Value</span>
+            <h3>6 Months</h3>
+            <p class="plan-sub">Visible fat loss, strength &amp; stamina results</p>
+          </div>
+          <div class="plan-price">
+            <span class="currency">₹</span>4,999<span class="slash">/-</span>
+          </div>
+          <ul class="plan-features">
+            <li>Everything in 3 Months Plan</li>
+            <li>Structured Progress Check-ins</li>
+            <li>Diet &amp; Workout Split Guidance</li>
+            <li>CrossFit &amp; Functional Turf Access</li>
+          </ul>
+          <button type="button" class="btn btn-primary btn-full shimmer-btn" data-plan="6 Months – ₹4,999/-" command="show-modal" commandfor="admission-dialog">
+            Claim 6 Months Offer
+          </button>
+        </article>
+
+        <!-- 12 Months -->
+        <article class="crystal-card pricing-card reveal" data-crystal>
+          <div class="plan-head">
+            <span class="plan-badge">Complete Lifestyle</span>
+            <h3>12 Months</h3>
+            <p class="plan-sub">Lowest monthly rate (~₹625/mo) all year</p>
+          </div>
+          <div class="plan-price">
+            <span class="currency">₹</span>7,499<span class="slash">/-</span>
+          </div>
+          <ul class="plan-features">
+            <li>Full Year Unlimited Studio Access</li>
+            <li>Priority Trainer Support</li>
+            <li>Custom Transformation Roadmap</li>
+            <li>Best Savings for 2027 Goals</li>
+          </ul>
+          <button type="button" class="btn btn-crystal btn-full" data-plan="12 Months – ₹7,499/-" command="show-modal" commandfor="admission-dialog">
+            Choose 12 Months
+          </button>
+        </article>
+      </div>
+    </section>
+
+    <!-- Interactive Transformation Q&A Plan Finder -->
+    <section id="finder" class="section container">
+      <div class="section-header reveal">
+        <span class="section-tag">Interactive Transformation Finder</span>
+        <h2>Answer 3 Quick Questions. <span class="gradient-text">Get Your 2027 Blueprint.</span></h2>
+        <p class="section-desc">Not sure where to start? Tell us your goal and schedule — we’ll recommend the ideal Vedanta program and membership plan for you.</p>
+      </div>
+
+      <div class="crystal-card finder-shell reveal" data-crystal>
+        <div class="finder-questions">
+          <div class="quiz-step">
+            <p class="quiz-label"><span class="step-num">01</span> What is your main goal right now?</p>
+            <div class="quiz-options" role="radiogroup" aria-label="Main fitness goal">
+              <button type="button" class="quiz-chip is-selected" data-quiz="goal" data-value="weight-loss">🔥 Fat Loss &amp; Toning</button>
+              <button type="button" class="quiz-chip" data-quiz="goal" data-value="strength">🏋️ Muscle &amp; Strength</button>
+              <button type="button" class="quiz-chip" data-quiz="goal" data-value="wellness">🧘 Yoga, Zumba &amp; Energy</button>
+              <button type="button" class="quiz-chip" data-quiz="goal" data-value="transform">⚡ Total 2027 Transformation</button>
+            </div>
+          </div>
+
+          <div class="quiz-step">
+            <p class="quiz-label"><span class="step-num">02</span> How many days a week can you train?</p>
+            <div class="quiz-options" role="radiogroup" aria-label="Weekly training frequency">
+              <button type="button" class="quiz-chip" data-quiz="days" data-value="3">3 Days / Week</button>
+              <button type="button" class="quiz-chip is-selected" data-quiz="days" data-value="4-5">4–5 Days / Week</button>
+              <button type="button" class="quiz-chip" data-quiz="days" data-value="6">6 Days / Week</button>
+            </div>
+          </div>
+
+          <div class="quiz-step">
+            <p class="quiz-label"><span class="step-num">03</span> Which coaching style keeps you motivated?</p>
+            <div class="quiz-options" role="radiogroup" aria-label="Coaching preference">
+              <button type="button" class="quiz-chip is-selected" data-quiz="style" data-value="floor">🤝 Supportive Floor Trainers</button>
+              <button type="button" class="quiz-chip" data-quiz="style" data-value="pt">🎯 1-on-1 Personal Training</button>
+              <button type="button" class="quiz-chip" data-quiz="style" data-value="group">💃 Group Energy (Zumba / CrossFit)</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="finder-result" id="finder-result" aria-live="polite">
+          <span class="result-badge">Recommended For You</span>
+          <h3 id="result-title">6 Months Transformation Plan (₹4,999/-)</h3>
+          <p id="result-desc">
+            A 4–5 day weekly mix of strength training, metabolic conditioning, and guided diet splits gives your body enough time to shed stubborn fat while building lean tone.
+          </p>
+          <div class="result-tags" id="result-tags">
+            <span class="crystal-pill">Weight Loss &amp; Diet</span>
+            <span class="crystal-pill">Strength Floor</span>
+            <span class="crystal-pill">General Trainer Support</span>
+          </div>
+          <div class="result-cta">
+            <button type="button" id="finder-cta-btn" class="btn btn-primary btn-full shimmer-btn" data-plan="6 Months – ₹4,999/-" command="show-modal" commandfor="admission-dialog">
+              Lock In 6 Months Plan (₹4,999/-)
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Programs Section -->
+    <section id="programs" class="section container">
+      <div class="section-header reveal">
+        <span class="section-tag">A Complete Health Studio</span>
+        <h2>Every Discipline Under <span class="gradient-text">One Crystal Roof</span></h2>
+        <p class="section-desc">Whether you want heavy strength training, guided weight loss, mindful yoga, or high-energy dance fitness — we have a dedicated program for you.</p>
+      </div>
+
+      <div class="filter-bar reveal" role="tablist" aria-label="Filter fitness programs">
+        <button type="button" class="filter-btn is-active" role="tab" aria-selected="true" data-filter="all">All Programs</button>
+        <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="strength">Gym &amp; CrossFit</button>
+        <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="coaching">Coaching &amp; Diet</button>
+        <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="wellness">Yoga &amp; Dance</button>
+      </div>
+
+      <div class="programs-grid" id="programs-grid">
+        <article class="crystal-card program-card reveal" data-category="strength" data-crystal>
+          <div class="program-icon" aria-hidden="true">🏋️</div>
+          <h3>Strength &amp; Gym Floor</h3>
+          <p>Well-maintained racks, free weights, and resistance machines for hypertrophy, power, and everyday strength.</p>
+        </article>
+
+        <article class="crystal-card program-card reveal" data-category="coaching" data-crystal>
+          <div class="program-icon" aria-hidden="true">🎯</div>
+          <h3>Personal Training</h3>
+          <p>Dedicated 1-on-1 coaching with supportive trainers like Ms. Ritika Roy to accelerate your transformation safely.</p>
+        </article>
+
+        <article class="crystal-card program-card reveal" data-category="coaching" data-crystal>
+          <div class="program-icon" aria-hidden="true">🔥</div>
+          <h3>Weight Loss Programs</h3>
+          <p>Sustainable fat-loss protocols combining metabolic conditioning, strength retention, and weekly accountability.</p>
+        </article>
+
+        <article class="crystal-card program-card reveal" data-category="wellness" data-crystal>
+          <div class="program-icon" aria-hidden="true">🧘</div>
+          <h3>Yoga &amp; Mobility</h3>
+          <p>Mindful breathwork, flexibility, posture alignment, and stress relief in our serene, sunlit studio space.</p>
+        </article>
+
+        <article class="crystal-card program-card reveal" data-category="wellness" data-crystal>
+          <div class="program-icon" aria-hidden="true">💃</div>
+          <h3>Zumba &amp; Bollywood Fitness</h3>
+          <p>High-energy, rhythm-driven cardio and dance classes that burn calories while keeping workouts joyful.</p>
+        </article>
+
+        <article class="crystal-card program-card reveal" data-category="strength" data-crystal>
+          <div class="program-icon" aria-hidden="true">⚡</div>
+          <h3>CrossFit &amp; Gym Ball</h3>
+          <p>Functional turf conditioning, battle ropes, core stability with gym balls, and athletic endurance circuits.</p>
+        </article>
+
+        <article class="crystal-card program-card reveal" data-category="coaching" data-crystal>
+          <div class="program-icon" aria-hidden="true">🥗</div>
+          <h3>Diet Consultation</h3>
+          <p>Practical, Bengali-home-friendly nutrition plans tailored to your body type, budget, and fitness goals.</p>
+        </article>
+
+        <article class="crystal-card program-card reveal" data-category="coaching" data-crystal>
+          <div class="program-icon" aria-hidden="true">🤝</div>
+          <h3>General Trainers</h3>
+          <p>Friendly floor trainers always available to spot your lifts, correct form, and keep your routine on track.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Studio Showcase Section -->
+    <section id="studio" class="section container">
+      <div class="studio-showcase crystal-card reveal" data-crystal>
+        <div class="studio-media">
+          <img
+            src="assets/vedanta-banner.jpg"
+            alt="Vedanta Health Studio promotional banner featuring Gym, Zumba, Yoga, Diet Consultation, Bollywood Fitness, and CrossFit"
+            class="studio-img-banner"
+            loading="lazy"
+            decoding="async"
+          >
+        </div>
+        <div class="studio-info">
+          <span class="section-tag">Inside The Studio</span>
+          <h2>Bright, Clean &amp; Built for <span class="gradient-text">Real Results</span></h2>
+          <p>
+            Unlike cramped, dimly lit gyms, Vedanta Health Studio offers wide sunlit windows, dedicated green functional turf, clean flooring, and top-quality maintained equipment.
+          </p>
+          <ul class="studio-highlights">
+            <li>
+              <strong>Sunlit &amp; Ventilated Space</strong>
+              <span>Refreshing natural light and clean ambiance that keeps your energy high.</span>
+            </li>
+            <li>
+              <strong>Complete Equipment Suite</strong>
+              <span>Free weights, squat racks, machines, battle ropes, and dedicated yoga/dance floor.</span>
+            </li>
+            <li>
+              <strong>Supportive Community</strong>
+              <span>Rated 4.7★ by 337+ members across Kanchrapara and Halisahar.</span>
+            </li>
+          </ul>
+          <div class="studio-actions">
+            <button type="button" class="btn btn-primary" command="show-modal" commandfor="admission-dialog">
+              Book a Studio Visit
+            </button>
+            <a href="https://maps.app.goo.gl/XAeAqxo3godstQFXA" target="_blank" rel="noopener noreferrer" class="btn btn-crystal">
+              View on Google Maps
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="reviews" class="section container">
+      <div class="section-header reveal">
+        <span class="section-tag">Verified Member Stories</span>
+        <h2>4.7 ★ Rating from <span class="gradient-text">337+ Happy Members</span></h2>
+        <p class="section-desc">Real feedback from Kanchrapara &amp; Halisahar members who train with us every day.</p>
+      </div>
+
+      <div class="reviews-grid">
+        <article class="crystal-card review-card reveal" data-crystal>
+          <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote>
+            “I’m truly grateful to my trainer, <strong>Ms. Ritika Roy</strong>, for helping me achieve this transformation. She’s incredibly supportive, motivating, and dedicated. If she could bring out this change in me, she can do it for anyone. An amazing trainer indeed!”
+          </blockquote>
+          <footer class="review-author">
+            <span class="avatar" aria-hidden="true">V</span>
+            <div>
+              <strong>Verified Member</strong>
+              <small>Personal Training · Transformation</small>
+            </div>
+          </footer>
+        </article>
+
+        <article class="crystal-card review-card reveal" data-crystal>
+          <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote>
+            “The gym is good enough and has almost every type of equipment you need. The lighting is also quite nice, which creates a good workout environment.”
+          </blockquote>
+          <footer class="review-author">
+            <span class="avatar" aria-hidden="true">PG</span>
+            <div>
+              <strong>Pritam Ghosh</strong>
+              <small>Local Guide · 26 reviews · 79 photos</small>
+            </div>
+          </footer>
+        </article>
+
+        <article class="crystal-card review-card reveal" data-crystal>
+          <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote>
+            “I’ve been training at Vedanta Health Studios for the past year, and my experience has been amazing. The environment is very positive and motivating, the trainers are supportive and friendly, and the equipment is well-maintained and top quality.”
+          </blockquote>
+          <footer class="review-author">
+            <span class="avatar" aria-hidden="true">AK</span>
+            <div>
+              <strong>Ashu Kumar Singh</strong>
+              <small>Member · 1+ Year</small>
+            </div>
+          </footer>
+        </article>
+      </div>
+    </section>
+
+    <!-- FAQ & Quick BMI Estimator Section -->
+    <section id="faq" class="section container">
+      <div class="section-header reveal">
+        <span class="section-tag">Questions &amp; Answers</span>
+        <h2>Everything You Need to <span class="gradient-text">Start Today</span></h2>
+        <p class="section-desc">Clear answers to common questions from new members in Kanchrapara &amp; Halisahar, plus a quick BMI check.</p>
+      </div>
+
+      <div class="faq-layout">
+        <div class="accordion reveal" aria-label="Frequently Asked Questions">
+          <details class="crystal-card faq-item" open>
+            <summary>I’m a complete beginner — will trainers guide me from Day 1?</summary>
+            <div class="faq-body">
+              Yes! Our friendly floor trainers guide you through machine setup, exercise form, and a starter workout split from your very first day. If you want dedicated 1-on-1 accountability, Personal Training (including with Ms. Ritika Roy) is also available.
+            </div>
+          </details>
+
+          <details class="crystal-card faq-item">
+            <summary>What is included in the Christmas &amp; New Year 2027 Offer?</summary>
+            <div class="faq-body">
+              You can lock in discounted studio access at <strong>₹2,999/- for 3 Months</strong>, <strong>₹4,999/- for 6 Months</strong>, or <strong>₹7,499/- for 12 Months</strong>—giving you full access to the gym floor, strength equipment, functional turf, and general trainer guidance.
+            </div>
+          </details>
+
+          <details class="crystal-card faq-item">
+            <summary>Do you offer Yoga, Zumba, Bollywood Fitness &amp; Diet Consultation?</summary>
+            <div class="faq-body">
+              Yes! Vedanta is a complete health studio offering Gym &amp; Strength Training, Personal Training, Weight Loss, Yoga, Zumba, Bollywood Fitness, Dance Classes, Gym Ball, CrossFit, and practical Diet Consultation.
+            </div>
+          </details>
+
+          <details class="crystal-card faq-item">
+            <summary>What are your opening hours and exact location?</summary>
+            <div class="faq-body">
+              We are open daily until <strong>10:00 PM</strong> at <strong>Jora Mandir, 244/A, KGR Path, Halisahar, Kanchrapara, West Bengal 743145</strong> (Plus Code: <code>XC2P+39</code>). Call <strong>81004 78230</strong> or <strong>062898 89115</strong> before dropping by!
+            </div>
+          </details>
+        </div>
+
+        <aside class="crystal-card bmi-card reveal" data-crystal>
+          <span class="section-tag">Quick Check</span>
+          <h3>Instant BMI &amp; Goal Check</h3>
+          <p class="bmi-sub">Check where you stand today and get an immediate starting suggestion.</p>
+          <form id="bmi-form" class="bmi-form">
+            <div class="bmi-inputs">
+              <label class="field">
+                <span>Height (cm)</span>
+                <input type="number" id="bmi-height" min="100" max="230" value="170" required>
+              </label>
+              <label class="field">
+                <span>Weight (kg)</span>
+                <input type="number" id="bmi-weight" min="30" max="200" value="72" required>
+              </label>
+            </div>
+            <button type="submit" class="btn btn-crystal btn-full">Calculate My BMI</button>
+          </form>
+          <div class="bmi-output" id="bmi-output" aria-live="polite">
+            <div class="bmi-score-row">
+              <span>Your BMI:</span>
+              <strong id="bmi-value">24.9</strong>
+              <span class="caption-badge" id="bmi-category">Healthy Range</span>
+            </div>
+            <p id="bmi-advice">Great baseline! Pair 4 days of Strength Training with CrossFit or Yoga to build lean muscle and stamina.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Visit & Contact Section -->
+    <section id="visit" class="section container">
+      <div class="visit-grid">
+        <div class="crystal-card visit-card reveal" data-crystal>
+          <span class="section-tag">Visit Us Today</span>
+          <h2>Vedanta Health Studio <span class="gradient-text">Kanchrapara</span></h2>
+          <p class="visit-address">
+            <strong>Address:</strong><br>
+            JORA MANDIR, 244/A, KGR Path, Halisahar,<br>
+            Kanchrapara, West Bengal 743145
+          </p>
+
+          <div class="visit-details">
+            <div class="detail-row">
+              <span class="detail-label">Hours</span>
+              <span class="detail-val">Open Daily · Closes 10:00 PM</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Admission &amp; Guidance</span>
+              <span class="detail-val">
+                <a href="tel:+918100478230">81004 78230</a> · <a href="tel:+916289889115">062898 89115</a>
+              </span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Google Plus Code</span>
+              <span class="detail-val"><code>XC2P+39 Kanchrapara, West Bengal</code></span>
+            </div>
+          </div>
+
+          <div class="maps-links">
+            <a href="https://maps.app.goo.gl/XAeAqxo3godstQFXA" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              Get Directions (Google Maps)
+            </a>
+            <a href="https://maps.app.goo.gl/gPxp8r6AQihFNfDq8" target="_blank" rel="noopener noreferrer" class="btn btn-crystal btn-sm">
+              Studio Photos &amp; Map 2
+            </a>
+            <a href="https://maps.app.goo.gl/8sRJYxwtw6i7uDrd7" target="_blank" rel="noopener noreferrer" class="btn btn-crystal btn-sm">
+              Reviews &amp; Map 3
+            </a>
+          </div>
+        </div>
+
+        <div class="crystal-card cta-banner-card reveal" data-crystal>
+          <span class="section-tag">The Workout Is ON!</span>
+          <h3>Ready to Start Your 2027 Transformation?</h3>
+          <p>
+            Walk in at Jora Mandir, 244/A KGR Path or reserve your Christmas &amp; New Year Special Offer slot online in 30 seconds.
+          </p>
+          <div class="cta-banner-actions">
+            <button type="button" class="btn btn-primary btn-lg shimmer-btn" command="show-modal" commandfor="admission-dialog">
+              Complete Admission Inquiry
+            </button>
+            <a href="tel:+918100478230" class="btn btn-crystal btn-lg">
+              Call +91 81004 78230
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Vedanta Health Studio Kanchrapara</strong>
+        <p>Jora Mandir, 244/A, KGR Path, Halisahar, Kanchrapara, WB 743145</p>
+      </div>
+      <div class="footer-links">
+        <a href="tel:+918100478230">81004 78230</a>
+        <a href="tel:+916289889115">062898 89115</a>
+        <a href="https://maps.app.goo.gl/XAeAqxo3godstQFXA" target="_blank" rel="noopener noreferrer">Google Maps</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Native Modal Dialog for Admission / Free Trial -->
+  <dialog id="admission-dialog" class="crystal-dialog" closedby="any" aria-labelledby="dialog-title">
+    <div class="dialog-shell">
+      <div class="dialog-header">
+        <div>
+          <span class="section-tag">2027 Special Admission</span>
+          <h1 id="dialog-title">Reserve Your Transformation</h1>
+        </div>
+        <button type="button" class="dialog-close" command="close" commandfor="admission-dialog" aria-label="Close dialog">
+          ✕
+        </button>
+      </div>
+
+      <form id="admission-form" class="dialog-form">
+        <label class="field">
+          <span>Full Name</span>
+          <input type="text" name="name" required placeholder="e.g. Pritam Ghosh" autofocus>
+        </label>
+
+        <label class="field">
+          <span>Phone Number</span>
+          <input type="tel" name="phone" required placeholder="e.g. 98765 43210" pattern="[0-9+\s\-]{8,16}">
+        </label>
+
+        <label class="field">
+          <span>Select 2027 Special Plan</span>
+          <select name="plan" id="dialog-plan-select">
+            <option value="6 Months – ₹4,999/- (Most Popular)">6 Months – ₹4,999/- (Most Popular)</option>
+            <option value="3 Months – ₹2,999/-">3 Months – ₹2,999/-</option>
+            <option value="12 Months – ₹7,499/-">12 Months – ₹7,499/-</option>
+            <option value="Free Studio Trial / Inquiry">Free Studio Trial / General Inquiry</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Primary Goal</span>
+          <select name="goal">
+            <option value="Weight Loss &amp; Diet">Weight Loss &amp; Diet Consultation</option>
+            <option value="Strength &amp; Muscle">Strength Training &amp; Gym</option>
+            <option value="Personal Training">Personal Training</option>
+            <option value="Yoga / Zumba / Dance">Yoga, Zumba &amp; Bollywood Fitness</option>
+            <option value="CrossFit">CrossFit &amp; Functional Training</option>
+          </select>
+        </label>
+
+        <div class="dialog-actions">
+          <button type="submit" class="btn btn-primary btn-full shimmer-btn">
+            Confirm &amp; Connect via Call / WhatsApp
+          </button>
+        </div>
+      </form>
+
+      <div id="admission-success" class="dialog-success" hidden>
+        <div class="success-icon" aria-hidden="true">✓</div>
+        <h2>Inquiry Ready!</h2>
+        <p id="success-summary"></p>
+        <div class="success-actions">
+          <a id="whatsapp-link" href="https://wa.me/918100478230" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-full">
+            Send on WhatsApp (81004 78230)
+          </a>
+          <a href="tel:+918100478230" class="btn btn-crystal btn-full">
+            Call Studio Now
+          </a>
+        </div>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
