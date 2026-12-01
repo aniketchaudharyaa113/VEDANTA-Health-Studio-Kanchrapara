@@ -146,14 +146,21 @@
 
       <div class="hero-visual">
         <div class="crystal-frame hero-photo-card" data-crystal>
-          <img
-            src="assets/hero-lifter.jpg"
-            alt="Focused athlete performing a barbell deadlift in a bright, sunlit crystal-clean fitness studio"
-            width="1200"
-            height="800"
-            fetchpriority="high"
-            decoding="async"
-          >
+          <div class="hero-photo-stage">
+            <img
+              id="hero-photo-img"
+              src="assets/hero-lifter.jpg"
+              alt="Focused female athlete performing a barbell deadlift in a bright, sunlit crystal-clean fitness studio"
+              width="1200"
+              height="800"
+              fetchpriority="high"
+              decoding="async"
+            >
+            <button type="button" id="hero-photo-next" class="hero-switch-btn" aria-label="Switch hero athlete photo">
+              <span id="hero-photo-label">1 / 2 · Next Athlete</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+          </div>
           <div class="crystal-caption">
             <div class="caption-badge">Train Hard · Stay Strong</div>
             <p>KGR Path, Jora Mandir · Kanchrapara</p>

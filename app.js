@@ -357,6 +357,34 @@
     });
   }
 
+  // 16.4. Hero athlete image switcher button
+  const heroPhotoImg = document.getElementById('hero-photo-img');
+  const heroPhotoNext = document.getElementById('hero-photo-next');
+  const heroPhotoLabel = document.getElementById('hero-photo-label');
+  if (heroPhotoImg && heroPhotoNext && heroPhotoLabel) {
+    const heroPhotos = [
+      {
+        src: 'assets/hero-lifter.jpg',
+        alt: 'Focused female athlete performing a barbell deadlift in a bright, sunlit crystal-clean fitness studio',
+        label: '1 / 2 · Next Athlete',
+      },
+      {
+        src: 'assets/hero-male-pulldown.jpg',
+        alt: 'Focused male athlete performing lat pulldowns in a bright, sunlit crystal-clean fitness studio',
+        label: '2 / 2 · Next Athlete',
+      },
+    ];
+    let heroIdx = 0;
+
+    heroPhotoNext.addEventListener('click', () => {
+      heroIdx = (heroIdx + 1) % heroPhotos.length;
+      const item = heroPhotos[heroIdx];
+      heroPhotoImg.src = item.src;
+      heroPhotoImg.alt = item.alt;
+      heroPhotoLabel.textContent = item.label;
+    });
+  }
+
   // 16.5. Studio video Next-tap / tab switcher
   const studioVideo = document.getElementById('studio-video');
   const nextVideoBtn = document.getElementById('next-video-btn');
