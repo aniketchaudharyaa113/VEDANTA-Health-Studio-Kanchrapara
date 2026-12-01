@@ -24,9 +24,9 @@
 | `assets/vedanta-banner.jpg` → `.webp` | 100.8 KB (103,242 B) | 63.1 KB (64,612 B) | -37.4% | WebP q=80, 960×540 |
 | `assets/vedanta-facilities.jpg` → `.webp` | 123.1 KB (126,073 B) | 74.1 KB (75,876 B) | -39.8% | WebP q=80, 640×640 |
 | `assets/vedanta-wellness-home.jpg` → `.webp` | 267.8 KB (274,200 B) | 114.8 KB (117,564 B) | -57.1% | WebP q=80, 1024×1024 |
-| `assets/studio-tour.mp4` | 7.61 MB (7,974,500 B) | 1.30 MB (1,367,932 B) | -82.8% | 404×720, H.264 CRF 28, `-maxrate 250k`, `slow`, `faststart`, no audio |
-| `assets/studio-workout-2.mp4` | 3.84 MB (4,024,882 B) | 920.9 KB (943,011 B) | -76.6% | 404×720, H.264 CRF 28, `slow`, `faststart`, no audio |
-| `assets/studio-ladies-3.mp4` | 8.23 MB (8,629,933 B) | 1.48 MB (1,555,316 B) | -82.0% | 404×720, H.264 CRF 28, `-maxrate 380k`, `slow`, `faststart`, no audio |
+| `assets/studio-tour.mp4` | 7.61 MB (7,974,500 B) | 1.60 MB (1,680,102 B) | -78.9% | 404×720, H.264 CRF 28, `-maxrate 210k`, `slow`, `faststart`, AAC 64k audio |
+| `assets/studio-workout-2.mp4` | 3.84 MB (4,024,882 B) | 1.11 MB (1,163,403 B) | -71.1% | 404×720, H.264 CRF 28, `slow`, `faststart`, AAC 64k audio |
+| `assets/studio-ladies-3.mp4` | 8.23 MB (8,629,933 B) | 1.61 MB (1,686,585 B) | -80.5% | 404×720, H.264 CRF 28, `-maxrate 330k`, `slow`, `faststart`, AAC 64k audio |
 | `assets/studio-lifestyle-4.mp4` | 5.56 MB (5,831,388 B) | — (moved) | -100% | Moved to `assets_unused/` and removed from page |
 | `assets/studio-journey-5.mp4` | 12.33 MB (12,929,502 B) | — (moved) | -100% | Moved to `assets_unused/` and removed from page |
 | `assets/studio-wellness-6.mp4` | 7.91 MB (8,298,138 B) | — (moved) | -100% | Moved to `assets_unused/` and removed from page |
@@ -53,5 +53,5 @@
 ## Items Unsure About / Not Fixed / Action Required Before Deploy
 - **Domain placeholder:** Replace `https://YOURDOMAIN.in` in `index.html` (`canonical`, `og:url`, `og:image`), `robots.txt`, and `sitemap.xml` with your actual production domain before deploying.
 - **External third-party assets:** Google Fonts (`fonts.googleapis.com`), Leaflet (`unpkg.com`), and OpenStreetMap tiles are loaded from external CDNs and were not measured in the local file-size table.
-- **Video audio:** Audio tracks were stripped (`-an`) from the 3 kept `.mp4` videos as background/showcase footage. Original copies with audio remain in `backup_original/assets/` if any clip needs voiceover/music restored.
+- **Video audio:** Audio was restored (`AAC 64k`) on all 3 kept `.mp4` videos while keeping each under 2 MB (`muted` removed from `<video>`, `autoplay` remains off with `preload="none"`).
 - **404 page & Git:** `404.html` was created but not separately opened in Playwright; nothing from this optimization pass was committed or pushed to Git yet.
