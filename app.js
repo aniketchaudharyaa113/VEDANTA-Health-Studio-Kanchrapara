@@ -364,12 +364,12 @@
   if (heroPhotoImg && heroPhotoNext && heroPhotoLabel) {
     const heroPhotos = [
       {
-        src: 'assets/hero-lifter.jpg',
+        src: 'assets/hero-lifter.webp',
         alt: 'Focused female athlete performing a barbell deadlift in a bright, sunlit crystal-clean fitness studio',
         label: '1 / 2 · Next Athlete',
       },
       {
-        src: 'assets/hero-male-pulldown.jpg',
+        src: 'assets/hero-male-pulldown.webp',
         alt: 'Focused male athlete performing lat pulldowns in a bright, sunlit crystal-clean fitness studio',
         label: '2 / 2 · Next Athlete',
       },
@@ -391,12 +391,9 @@
   const videoTabs = document.querySelectorAll('.video-tab');
   if (studioVideo && nextVideoBtn && videoTabs.length) {
     const videos = [
-      { src: 'assets/studio-tour.mp4', poster: 'assets/studio-reception.jpg' },
-      { src: 'assets/studio-workout-2.mp4', poster: 'assets/studio-floor-1.jpg' },
-      { src: 'assets/studio-ladies-3.mp4', poster: 'assets/vedanta-facilities.jpg' },
-      { src: 'assets/studio-lifestyle-4.mp4', poster: 'assets/studio-equipment.jpg' },
-      { src: 'assets/studio-journey-5.mp4', poster: 'assets/studio-community.jpg' },
-      { src: 'assets/studio-wellness-6.mp4', poster: 'assets/vedanta-wellness-home.jpg' },
+      { src: 'assets/studio-tour.mp4', poster: 'assets/studio-reception.webp' },
+      { src: 'assets/studio-workout-2.mp4', poster: 'assets/studio-floor-1.webp' },
+      { src: 'assets/studio-ladies-3.mp4', poster: 'assets/vedanta-facilities.webp' },
     ];
     let currentVideoIdx = 0;
 

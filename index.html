@@ -6,15 +6,24 @@
   <title>Vedanta Health Studio | Kanchrapara's Premier Fitness &amp; Wellness Studio</title>
   <meta name="description" content="Vedanta Health Studio, Kanchrapara (4.7★ · 337 Reviews). Gym, Personal Training, Weight Loss, Yoga, Zumba, CrossFit &amp; Diet Consultation at Jora Mandir, 244/A KGR Path.">
   <meta name="theme-color" content="#f2f7fa">
+  <link rel="canonical" href="https://YOURDOMAIN.in/">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Vedanta Health Studio Kanchrapara">
+  <meta property="og:title" content="Vedanta Health Studio | Kanchrapara's Premier Fitness &amp; Wellness Studio">
+  <meta property="og:description" content="Vedanta Health Studio, Kanchrapara (4.7★ · 337 Reviews). Gym, Personal Training, Weight Loss, Yoga, Zumba, CrossFit &amp; Diet Consultation at Jora Mandir, 244/A KGR Path.">
+  <meta property="og:url" content="https://YOURDOMAIN.in/">
+  <meta property="og:image" content="https://YOURDOMAIN.in/assets/hero-lifter.webp">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@500;600;700&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.min.css">
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="" defer></script>
-  <script src="app.js" defer></script>
+  <script src="app.min.js" defer></script>
 </head>
 <body>
   <!-- Film grain texture overlay -->
@@ -149,10 +158,10 @@
           <div class="hero-photo-stage">
             <img
               id="hero-photo-img"
-              src="assets/hero-lifter.jpg"
+              src="assets/hero-lifter.webp"
               alt="Focused female athlete performing a barbell deadlift in a bright, sunlit crystal-clean fitness studio"
               width="1200"
-              height="800"
+              height="670"
               fetchpriority="high"
               decoding="async"
             >
@@ -406,13 +415,12 @@
             id="studio-video"
             class="studio-video"
             src="assets/studio-tour.mp4"
-            poster="assets/studio-reception.jpg"
+            poster="assets/studio-reception.webp"
             controls
-            autoplay
             muted
             loop
             playsinline
-            preload="metadata"
+            preload="none"
             aria-label="Vedanta Health Studio Kanchrapara studio video"
           >
             Your browser does not support the video tag.
@@ -422,9 +430,6 @@
               <button type="button" class="video-tab is-active" role="tab" aria-selected="true" data-video-index="0">1 · Studio Tour</button>
               <button type="button" class="video-tab" role="tab" aria-selected="false" data-video-index="1">2 · Training Floor</button>
               <button type="button" class="video-tab" role="tab" aria-selected="false" data-video-index="2">3 · Ladies Fitness</button>
-              <button type="button" class="video-tab" role="tab" aria-selected="false" data-video-index="3">4 · Lifestyle</button>
-              <button type="button" class="video-tab" role="tab" aria-selected="false" data-video-index="4">5 · Commitment</button>
-              <button type="button" class="video-tab" role="tab" aria-selected="false" data-video-index="5">6 · Yoga &amp; Zumba</button>
             </div>
             <button type="button" id="next-video-btn" class="btn btn-crystal btn-sm">
               Next Video
@@ -478,61 +483,61 @@
         <div class="reel-viewport" id="studio-reel" aria-label="Auto-scrolling gallery of Vedanta Health Studio">
           <div class="reel-track">
             <figure class="reel-card crystal-card" data-crystal>
-              <img src="assets/studio-reception.jpg" alt="Vedanta Health Studio illuminated reception desk and dumbbell rack" loading="lazy" decoding="async">
+              <img src="assets/studio-reception.webp" alt="Vedanta Health Studio illuminated reception desk and dumbbell rack" width="1024" height="681" loading="lazy" decoding="async">
               <figcaption>Reception &amp; Free Weight Zone</figcaption>
             </figure>
             <figure class="reel-card crystal-card" data-crystal>
-              <img src="assets/studio-equipment.jpg" alt="Hack squat, leg press, and modern strength training machines at Vedanta" loading="lazy" decoding="async">
+              <img src="assets/studio-equipment.webp" alt="Hack squat, leg press, and modern strength training machines at Vedanta" width="1024" height="681" loading="lazy" decoding="async">
               <figcaption>Plate-Loaded Leg &amp; Strength Floor</figcaption>
             </figure>
             <figure class="reel-card crystal-card" data-crystal>
-              <img src="assets/studio-floor-1.jpg" alt="Main studio floor with benches, dumbbell racks, and bright lighting" loading="lazy" decoding="async">
+              <img src="assets/studio-floor-1.webp" alt="Main studio floor with benches, dumbbell racks, and bright lighting" width="1024" height="768" loading="lazy" decoding="async">
               <figcaption>Bright, Airy Training Floor</figcaption>
             </figure>
             <figure class="reel-card crystal-card" data-crystal>
-              <img src="assets/studio-community.jpg" alt="Vedanta Health Studio member at Jora Mandir, Kanchrapara" loading="lazy" decoding="async">
+              <img src="assets/studio-community.webp" alt="Vedanta Health Studio member at Jora Mandir, Kanchrapara" width="791" height="1024" loading="lazy" decoding="async">
               <figcaption>Kanchrapara Fitness Community</figcaption>
             </figure>
             <figure class="reel-card crystal-card" data-crystal>
-              <img src="assets/vedanta-facilities.jpg" alt="Vedanta Health Studio facilities: Modern Gym Equipment, Certified Trainers, Cardio Zone, Yoga &amp; Zumba, Personal Training, Clean &amp; Hygienic Space" loading="lazy" decoding="async">
+              <img src="assets/vedanta-facilities.webp" alt="Vedanta Health Studio facilities: Modern Gym Equipment, Certified Trainers, Cardio Zone, Yoga &amp; Zumba, Personal Training, Clean &amp; Hygienic Space" width="640" height="640" loading="lazy" decoding="async">
               <figcaption>Fit Thakun · Healthy Thakun · Sustho Thakun</figcaption>
             </figure>
             <figure class="reel-card crystal-card" data-crystal>
-              <img src="assets/vedanta-wellness-home.jpg" alt="Vedanta Health Studio: More Than a Gym, It's Your Wellness Home — Full AC, 2 Floors" loading="lazy" decoding="async">
+              <img src="assets/vedanta-wellness-home.webp" alt="Vedanta Health Studio: More Than a Gym, It's Your Wellness Home — Full AC, 2 Floors" width="1024" height="1024" loading="lazy" decoding="async">
               <figcaption>More Than a Gym · Wellness Home</figcaption>
             </figure>
             <figure class="reel-card crystal-card" data-crystal>
-              <img src="assets/vedanta-banner.jpg" alt="Vedanta Health Studio complete programs overview" loading="lazy" decoding="async">
+              <img src="assets/vedanta-banner.webp" alt="Vedanta Health Studio complete programs overview" width="960" height="540" loading="lazy" decoding="async">
               <figcaption>Gym · Zumba · Yoga · CrossFit</figcaption>
             </figure>
           </div>
           <div class="reel-track" aria-hidden="true">
             <figure class="reel-card crystal-card" data-crystal>
-              <img src="assets/studio-reception.jpg" alt="" loading="lazy" decoding="async">
+              <img src="assets/studio-reception.webp" alt="" width="1024" height="681" loading="lazy" decoding="async">
               <figcaption>Reception &amp; Free Weight Zone</figcaption>
             </figure>
             <figure class="reel-card crystal-card" data-crystal>
-              <img src="assets/studio-equipment.jpg" alt="" loading="lazy" decoding="async">
+              <img src="assets/studio-equipment.webp" alt="" width="1024" height="681" loading="lazy" decoding="async">
               <figcaption>Plate-Loaded Leg &amp; Strength Floor</figcaption>
             </figure>
             <figure class="reel-card crystal-card" data-crystal>
-              <img src="assets/studio-floor-1.jpg" alt="" loading="lazy" decoding="async">
+              <img src="assets/studio-floor-1.webp" alt="" width="1024" height="768" loading="lazy" decoding="async">
               <figcaption>Bright, Airy Training Floor</figcaption>
             </figure>
             <figure class="reel-card crystal-card" data-crystal>
-              <img src="assets/studio-community.jpg" alt="" loading="lazy" decoding="async">
+              <img src="assets/studio-community.webp" alt="" width="791" height="1024" loading="lazy" decoding="async">
               <figcaption>Kanchrapara Fitness Community</figcaption>
             </figure>
             <figure class="reel-card crystal-card" data-crystal>
-              <img src="assets/vedanta-facilities.jpg" alt="" loading="lazy" decoding="async">
+              <img src="assets/vedanta-facilities.webp" alt="" width="640" height="640" loading="lazy" decoding="async">
               <figcaption>Fit Thakun · Healthy Thakun · Sustho Thakun</figcaption>
             </figure>
             <figure class="reel-card crystal-card" data-crystal>
-              <img src="assets/vedanta-wellness-home.jpg" alt="" loading="lazy" decoding="async">
+              <img src="assets/vedanta-wellness-home.webp" alt="" width="1024" height="1024" loading="lazy" decoding="async">
               <figcaption>More Than a Gym · Wellness Home</figcaption>
             </figure>
             <figure class="reel-card crystal-card" data-crystal>
-              <img src="assets/vedanta-banner.jpg" alt="" loading="lazy" decoding="async">
+              <img src="assets/vedanta-banner.webp" alt="" width="960" height="540" loading="lazy" decoding="async">
               <figcaption>Gym · Zumba · Yoga · CrossFit</figcaption>
             </figure>
           </div>
@@ -627,7 +632,7 @@
           <details class="crystal-card faq-item">
             <summary>What are your opening hours and exact location?</summary>
             <div class="faq-body">
-              We are open daily until <strong>10:00 PM</strong> at <strong>Jora Mandir, 244/A, KGR Path, Halisahar, Kanchrapara, West Bengal 743145</strong> (Plus Code: <code>XC2P+39</code>). Call <strong>81004 78230</strong> or <strong>062898 89115</strong> before dropping by!
+              We are open daily until <strong>10:00 PM</strong> at <strong>Jora Mandir, 244/A, KGR Path, Halisahar, Kanchrapara, West Bengal 743145</strong> (Plus Code: <code>XC2P+39</code>). Call <a href="tel:+918100478230"><strong>81004 78230</strong></a> or <a href="tel:+916289889115"><strong>062898 89115</strong></a> before dropping by!
             </div>
           </details>
         </div>
@@ -740,6 +745,9 @@
             <button type="button" class="btn btn-primary btn-lg shimmer-btn clip-angled" command="show-modal" commandfor="admission-dialog">
               Complete Admission Inquiry
             </button>
+            <a href="https://wa.me/918100478230" target="_blank" rel="noopener noreferrer" class="btn btn-crystal btn-lg clip-angled">
+              WhatsApp 81004 78230
+            </a>
             <a href="tel:+918100478230" class="btn btn-crystal btn-lg clip-angled">
               Call +91 81004 78230
             </a>
