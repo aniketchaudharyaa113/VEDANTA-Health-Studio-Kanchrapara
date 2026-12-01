@@ -11,10 +11,18 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@500;600;700&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
   <link rel="stylesheet" href="styles.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
+  <!-- Film grain texture overlay -->
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <!-- Custom glow cursor -->
+  <div class="custom-cursor" id="custom-cursor" aria-hidden="true"></div>
+
   <!-- Scroll progress indicator -->
   <div class="scroll-progress" aria-hidden="true"></div>
 
@@ -101,9 +109,9 @@
           </a>
         </div>
 
-        <h1 class="hero-title">
-          Don’t Just Make Resolutions.<br>
-          <span class="gradient-text">Make Transformations.</span>
+        <h1 class="hero-title" id="hero-stagger">
+          <span class="reveal-line"><span class="reveal-word">Forge Your 2027.</span></span>
+          <span class="reveal-line"><span class="reveal-word gradient-text">Make Transformations.</span></span>
         </h1>
 
         <p class="hero-subtitle">
@@ -111,27 +119,27 @@
         </p>
 
         <div class="hero-cta-row">
-          <button type="button" class="btn btn-primary btn-lg shimmer-btn" command="show-modal" commandfor="admission-dialog">
+          <button type="button" class="btn btn-primary btn-lg shimmer-btn clip-angled" command="show-modal" commandfor="admission-dialog">
             Claim 2027 New Year Offer
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
           </button>
-          <a href="tel:+916289889115" class="btn btn-crystal btn-lg">
+          <a href="tel:+916289889115" class="btn btn-crystal btn-lg clip-angled">
             Call 062898 89115
           </a>
         </div>
 
         <div class="hero-metrics">
-          <div class="metric-chip crystal-card">
-            <span class="metric-val">4.7★</span>
-            <span class="metric-label">337+ Local Reviews</span>
+          <div class="metric-chip crystal-card" data-crystal>
+            <span class="metric-val" data-count="337" data-suffix="+">337+</span>
+            <span class="metric-label">4.7★ Google Reviews</span>
           </div>
-          <div class="metric-chip crystal-card">
-            <span class="metric-val">10+</span>
+          <div class="metric-chip crystal-card" data-crystal>
+            <span class="metric-val" data-count="500" data-suffix="+">500+</span>
+            <span class="metric-label">Transformations</span>
+          </div>
+          <div class="metric-chip crystal-card" data-crystal>
+            <span class="metric-val" data-count="12" data-suffix="+">12+</span>
             <span class="metric-label">Fitness Disciplines</span>
-          </div>
-          <div class="metric-chip crystal-card">
-            <span class="metric-val">10 PM</span>
-            <span class="metric-label">Daily Closing</span>
           </div>
         </div>
       </div>
@@ -160,6 +168,28 @@
       </div>
     </section>
 
+    <!-- Rotated Marquee Ticker -->
+    <div class="marquee-wrap" aria-label="Studio highlights ticker">
+      <div class="marquee-band">
+        <div class="marquee-track">
+          <span>FIT THAKUN · HEALTHY THAKUN · SUSTHO THAKUN</span><span class="marquee-dot" aria-hidden="true">✦</span>
+          <span>FORGE YOUR 2027</span><span class="marquee-dot" aria-hidden="true">✦</span>
+          <span>GYM &amp; STRENGTH FLOOR</span><span class="marquee-dot" aria-hidden="true">✦</span>
+          <span>LADIES FITNESS &amp; ZUMBA</span><span class="marquee-dot" aria-hidden="true">✦</span>
+          <span>PERSONAL TRAINING</span><span class="marquee-dot" aria-hidden="true">✦</span>
+          <span>4.7★ · 337+ REVIEWS</span><span class="marquee-dot" aria-hidden="true">✦</span>
+        </div>
+        <div class="marquee-track" aria-hidden="true">
+          <span>FIT THAKUN · HEALTHY THAKUN · SUSTHO THAKUN</span><span class="marquee-dot">✦</span>
+          <span>FORGE YOUR 2027</span><span class="marquee-dot">✦</span>
+          <span>GYM &amp; STRENGTH FLOOR</span><span class="marquee-dot">✦</span>
+          <span>LADIES FITNESS &amp; ZUMBA</span><span class="marquee-dot">✦</span>
+          <span>PERSONAL TRAINING</span><span class="marquee-dot">✦</span>
+          <span>4.7★ · 337+ REVIEWS</span><span class="marquee-dot">✦</span>
+        </div>
+      </div>
+    </div>
+
     <!-- 2027 Special Offer Section -->
     <section id="offers" class="section container">
       <div class="section-header reveal">
@@ -171,7 +201,7 @@
 
       <div class="pricing-grid">
         <!-- 3 Months -->
-        <article class="crystal-card pricing-card reveal" data-crystal>
+        <article class="crystal-card pricing-card clip-card reveal" data-crystal data-tilt>
           <div class="plan-head">
             <span class="plan-badge">Starter Kickoff</span>
             <h3>3 Months</h3>
@@ -186,13 +216,13 @@
             <li>Cardio, Gym Ball &amp; Mobility Zone</li>
             <li>Positive, Airy Workout Environment</li>
           </ul>
-          <button type="button" class="btn btn-crystal btn-full" data-plan="3 Months – ₹2,999/-" command="show-modal" commandfor="admission-dialog">
+          <button type="button" class="btn btn-crystal btn-full clip-angled" data-plan="3 Months – ₹2,999/-" command="show-modal" commandfor="admission-dialog">
             Choose 3 Months
           </button>
         </article>
 
         <!-- 6 Months (Popular) -->
-        <article class="crystal-card pricing-card pricing-featured reveal" data-crystal>
+        <article class="crystal-card pricing-card pricing-featured clip-card reveal" data-crystal data-tilt>
           <div class="featured-ribbon">Most Popular Transformation</div>
           <div class="plan-head">
             <span class="plan-badge">Best Value</span>
@@ -208,13 +238,13 @@
             <li>Diet &amp; Workout Split Guidance</li>
             <li>CrossFit &amp; Functional Turf Access</li>
           </ul>
-          <button type="button" class="btn btn-primary btn-full shimmer-btn" data-plan="6 Months – ₹4,999/-" command="show-modal" commandfor="admission-dialog">
+          <button type="button" class="btn btn-primary btn-full shimmer-btn clip-angled" data-plan="6 Months – ₹4,999/-" command="show-modal" commandfor="admission-dialog">
             Claim 6 Months Offer
           </button>
         </article>
 
         <!-- 12 Months -->
-        <article class="crystal-card pricing-card reveal" data-crystal>
+        <article class="crystal-card pricing-card clip-card reveal" data-crystal data-tilt>
           <div class="plan-head">
             <span class="plan-badge">Complete Lifestyle</span>
             <h3>12 Months</h3>
@@ -229,7 +259,7 @@
             <li>Custom Transformation Roadmap</li>
             <li>Best Savings for 2027 Goals</li>
           </ul>
-          <button type="button" class="btn btn-crystal btn-full" data-plan="12 Months – ₹7,499/-" command="show-modal" commandfor="admission-dialog">
+          <button type="button" class="btn btn-crystal btn-full clip-angled" data-plan="12 Months – ₹7,499/-" command="show-modal" commandfor="admission-dialog">
             Choose 12 Months
           </button>
         </article>
@@ -365,13 +395,35 @@
     <section id="studio" class="section container">
       <div class="studio-showcase crystal-card reveal" data-crystal>
         <div class="studio-media">
-          <img
-            src="assets/vedanta-banner.jpg"
-            alt="Vedanta Health Studio promotional banner featuring Gym, Zumba, Yoga, Diet Consultation, Bollywood Fitness, and CrossFit"
-            class="studio-img-banner"
-            loading="lazy"
-            decoding="async"
+          <video
+            id="studio-video"
+            class="studio-video"
+            src="assets/studio-tour.mp4"
+            poster="assets/studio-reception.jpg"
+            controls
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="metadata"
+            aria-label="Vedanta Health Studio Kanchrapara studio video"
           >
+            Your browser does not support the video tag.
+          </video>
+          <div class="studio-video-controls">
+            <div class="video-tabs" role="tablist" aria-label="Studio videos">
+              <button type="button" class="video-tab is-active" role="tab" aria-selected="true" data-video-index="0">1 · Studio Tour</button>
+              <button type="button" class="video-tab" role="tab" aria-selected="false" data-video-index="1">2 · Training Floor</button>
+              <button type="button" class="video-tab" role="tab" aria-selected="false" data-video-index="2">3 · Ladies Fitness</button>
+              <button type="button" class="video-tab" role="tab" aria-selected="false" data-video-index="3">4 · Lifestyle</button>
+              <button type="button" class="video-tab" role="tab" aria-selected="false" data-video-index="4">5 · Commitment</button>
+              <button type="button" class="video-tab" role="tab" aria-selected="false" data-video-index="5">6 · Yoga &amp; Zumba</button>
+            </div>
+            <button type="button" id="next-video-btn" class="btn btn-crystal btn-sm">
+              Next Video
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+          </div>
         </div>
         <div class="studio-info">
           <span class="section-tag">Inside The Studio</span>
@@ -381,8 +433,8 @@
           </p>
           <ul class="studio-highlights">
             <li>
-              <strong>Sunlit &amp; Ventilated Space</strong>
-              <span>Refreshing natural light and clean ambiance that keeps your energy high.</span>
+              <strong>Full AC · 2 Floors &amp; Sunlit Space</strong>
+              <span>Spacious, clean, air-conditioned 2-floor studio with refreshing natural light.</span>
             </li>
             <li>
               <strong>Complete Equipment Suite</strong>
@@ -394,12 +446,88 @@
             </li>
           </ul>
           <div class="studio-actions">
-            <button type="button" class="btn btn-primary" command="show-modal" commandfor="admission-dialog">
+            <button type="button" class="btn btn-primary clip-angled" command="show-modal" commandfor="admission-dialog">
               Book a Studio Visit
             </button>
-            <a href="https://maps.app.goo.gl/XAeAqxo3godstQFXA" target="_blank" rel="noopener noreferrer" class="btn btn-crystal">
+            <a href="https://www.google.com/maps/place/VEDANTA+HEALTH+STUDIO+KANCHRAPARA/@22.9502268,88.4333171,17z/data=!4m14!1m7!3m6!1s0x39f895639e4773a1:0xb271c4120aa230c8!2sVEDANTA+HEALTH+STUDIO+KANCHRAPARA!8m2!3d22.9502268!4d88.4358974!16s%2Fg%2F11t9nr1qmk!3m5!1s0x39f895639e4773a1:0xb271c4120aa230c8!8m2!3d22.9502268!4d88.4358974!16s%2Fg%2F11t9nr1qmk?entry=ttu" target="_blank" rel="noopener noreferrer" class="btn btn-crystal clip-angled">
               View on Google Maps
             </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Auto-Scroll Studio & Transformation Gallery -->
+      <div class="reel-section reveal">
+        <div class="reel-header">
+          <div>
+            <span class="section-tag">Studio Film Reel</span>
+            <h3>Inside Vedanta &amp; Member Energy</h3>
+          </div>
+          <button type="button" id="reel-toggle" class="btn btn-crystal btn-sm">
+            Pause Reel
+          </button>
+        </div>
+
+        <div class="reel-viewport" id="studio-reel" aria-label="Auto-scrolling gallery of Vedanta Health Studio">
+          <div class="reel-track">
+            <figure class="reel-card crystal-card" data-crystal>
+              <img src="assets/studio-reception.jpg" alt="Vedanta Health Studio illuminated reception desk and dumbbell rack" loading="lazy" decoding="async">
+              <figcaption>Reception &amp; Free Weight Zone</figcaption>
+            </figure>
+            <figure class="reel-card crystal-card" data-crystal>
+              <img src="assets/studio-equipment.jpg" alt="Hack squat, leg press, and modern strength training machines at Vedanta" loading="lazy" decoding="async">
+              <figcaption>Plate-Loaded Leg &amp; Strength Floor</figcaption>
+            </figure>
+            <figure class="reel-card crystal-card" data-crystal>
+              <img src="assets/studio-floor-1.jpg" alt="Main studio floor with benches, dumbbell racks, and bright lighting" loading="lazy" decoding="async">
+              <figcaption>Bright, Airy Training Floor</figcaption>
+            </figure>
+            <figure class="reel-card crystal-card" data-crystal>
+              <img src="assets/studio-community.jpg" alt="Vedanta Health Studio member at Jora Mandir, Kanchrapara" loading="lazy" decoding="async">
+              <figcaption>Kanchrapara Fitness Community</figcaption>
+            </figure>
+            <figure class="reel-card crystal-card" data-crystal>
+              <img src="assets/vedanta-facilities.jpg" alt="Vedanta Health Studio facilities: Modern Gym Equipment, Certified Trainers, Cardio Zone, Yoga &amp; Zumba, Personal Training, Clean &amp; Hygienic Space" loading="lazy" decoding="async">
+              <figcaption>Fit Thakun · Healthy Thakun · Sustho Thakun</figcaption>
+            </figure>
+            <figure class="reel-card crystal-card" data-crystal>
+              <img src="assets/vedanta-wellness-home.jpg" alt="Vedanta Health Studio: More Than a Gym, It's Your Wellness Home — Full AC, 2 Floors" loading="lazy" decoding="async">
+              <figcaption>More Than a Gym · Wellness Home</figcaption>
+            </figure>
+            <figure class="reel-card crystal-card" data-crystal>
+              <img src="assets/vedanta-banner.jpg" alt="Vedanta Health Studio complete programs overview" loading="lazy" decoding="async">
+              <figcaption>Gym · Zumba · Yoga · CrossFit</figcaption>
+            </figure>
+          </div>
+          <div class="reel-track" aria-hidden="true">
+            <figure class="reel-card crystal-card" data-crystal>
+              <img src="assets/studio-reception.jpg" alt="" loading="lazy" decoding="async">
+              <figcaption>Reception &amp; Free Weight Zone</figcaption>
+            </figure>
+            <figure class="reel-card crystal-card" data-crystal>
+              <img src="assets/studio-equipment.jpg" alt="" loading="lazy" decoding="async">
+              <figcaption>Plate-Loaded Leg &amp; Strength Floor</figcaption>
+            </figure>
+            <figure class="reel-card crystal-card" data-crystal>
+              <img src="assets/studio-floor-1.jpg" alt="" loading="lazy" decoding="async">
+              <figcaption>Bright, Airy Training Floor</figcaption>
+            </figure>
+            <figure class="reel-card crystal-card" data-crystal>
+              <img src="assets/studio-community.jpg" alt="" loading="lazy" decoding="async">
+              <figcaption>Kanchrapara Fitness Community</figcaption>
+            </figure>
+            <figure class="reel-card crystal-card" data-crystal>
+              <img src="assets/vedanta-facilities.jpg" alt="" loading="lazy" decoding="async">
+              <figcaption>Fit Thakun · Healthy Thakun · Sustho Thakun</figcaption>
+            </figure>
+            <figure class="reel-card crystal-card" data-crystal>
+              <img src="assets/vedanta-wellness-home.jpg" alt="" loading="lazy" decoding="async">
+              <figcaption>More Than a Gym · Wellness Home</figcaption>
+            </figure>
+            <figure class="reel-card crystal-card" data-crystal>
+              <img src="assets/vedanta-banner.jpg" alt="" loading="lazy" decoding="async">
+              <figcaption>Gym · Zumba · Yoga · CrossFit</figcaption>
+            </figure>
           </div>
         </div>
       </div>
@@ -556,31 +684,81 @@
           </div>
 
           <div class="maps-links">
-            <a href="https://maps.app.goo.gl/XAeAqxo3godstQFXA" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            <a href="https://www.google.com/maps/place/VEDANTA+HEALTH+STUDIO+KANCHRAPARA/@22.9502268,88.4333171,17z/data=!4m14!1m7!3m6!1s0x39f895639e4773a1:0xb271c4120aa230c8!2sVEDANTA+HEALTH+STUDIO+KANCHRAPARA!8m2!3d22.9502268!4d88.4358974!16s%2Fg%2F11t9nr1qmk!3m5!1s0x39f895639e4773a1:0xb271c4120aa230c8!8m2!3d22.9502268!4d88.4358974!16s%2Fg%2F11t9nr1qmk?entry=ttu" target="_blank" rel="noopener noreferrer" class="btn btn-primary clip-angled">
               Get Directions (Google Maps)
             </a>
-            <a href="https://maps.app.goo.gl/gPxp8r6AQihFNfDq8" target="_blank" rel="noopener noreferrer" class="btn btn-crystal btn-sm">
-              Studio Photos &amp; Map 2
+            <a href="https://www.instagram.com/vedanta_kpa/?hl=en" target="_blank" rel="noopener noreferrer" class="btn btn-crystal btn-sm">
+              Instagram @vedanta_kpa
             </a>
-            <a href="https://maps.app.goo.gl/8sRJYxwtw6i7uDrd7" target="_blank" rel="noopener noreferrer" class="btn btn-crystal btn-sm">
-              Reviews &amp; Map 3
+            <a href="https://www.facebook.com/vedantahealthstudio/" target="_blank" rel="noopener noreferrer" class="btn btn-crystal btn-sm">
+              Facebook Page
             </a>
+          </div>
+
+          <!-- Interactive Leaflet Map -->
+          <div class="map-frame">
+            <div id="studio-map" class="studio-map" role="region" aria-label="Interactive Leaflet map showing Vedanta Health Studio Kanchrapara"></div>
           </div>
         </div>
 
         <div class="crystal-card cta-banner-card reveal" data-crystal>
-          <span class="section-tag">The Workout Is ON!</span>
-          <h3>Ready to Start Your 2027 Transformation?</h3>
-          <p>
-            Walk in at Jora Mandir, 244/A KGR Path or reserve your Christmas &amp; New Year Special Offer slot online in 30 seconds.
-          </p>
+          <div class="cta-top">
+            <span class="section-tag">The Workout Is ON!</span>
+            <h3>Ready to Start Your 2027 Transformation?</h3>
+            <p>
+              Walk in at Jora Mandir, 244/A KGR Path or reserve your Christmas &amp; New Year Special Offer slot online in 30 seconds.
+            </p>
+          </div>
+
+          <div class="cta-trust-grid">
+            <div class="cta-trust-item">
+              <strong>1K+ Followers</strong>
+              <span>Trusted across Instagram &amp; Facebook</span>
+            </div>
+            <div class="cta-trust-item">
+              <strong>Prime Location</strong>
+              <span>Jora Mandir, KGR Path · Easy Access</span>
+            </div>
+            <div class="cta-trust-item">
+              <strong>4.7★ Rated</strong>
+              <span>337+ Verified Google Reviews</span>
+            </div>
+            <div class="cta-trust-item">
+              <strong>Full AC · 2 Floors</strong>
+              <span>Clean, Spacious &amp; Modern Studio</span>
+            </div>
+          </div>
+
           <div class="cta-banner-actions">
-            <button type="button" class="btn btn-primary btn-lg shimmer-btn" command="show-modal" commandfor="admission-dialog">
+            <button type="button" class="btn btn-primary btn-lg shimmer-btn clip-angled" command="show-modal" commandfor="admission-dialog">
               Complete Admission Inquiry
             </button>
-            <a href="tel:+918100478230" class="btn btn-crystal btn-lg">
+            <a href="tel:+918100478230" class="btn btn-crystal btn-lg clip-angled">
               Call +91 81004 78230
             </a>
+          </div>
+
+          <div class="cta-community-bar">
+            <span class="community-label">Follow our Instagram &amp; Facebook · Share your experience:</span>
+            <div class="community-actions">
+              <a href="https://www.instagram.com/vedanta_kpa/?hl=en" target="_blank" rel="noopener noreferrer" class="btn btn-crystal btn-sm" aria-label="Follow Vedanta on Instagram">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                </svg>
+                Instagram
+              </a>
+              <a href="https://www.facebook.com/vedantahealthstudio/" target="_blank" rel="noopener noreferrer" class="btn btn-crystal btn-sm" aria-label="Follow Vedanta on Facebook">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+                </svg>
+                Facebook
+              </a>
+              <a href="https://www.google.com/search?sca_esv=fec23635defd6920&sxsrf=AKL5yDjaxbrlYAN7_7r9yvd2heXOsOr9yw:1796099071804&q=vedanta+health+studio&si=AE1YtOqiKPb2pdLXAi8quZ9vbH4aVq_aX8-3H9iFBLpRNK95c5ClDi2sSsVGrfvc6RWXNbeqs6DkIAmBSQ-Vkj9ySSW5IBHftiT81Y9AesPzortF1gZaJwDC-wtRlp_In2B2W3E_vxg92R9rUVojfunfNgDfDWih7boQlWQ6czgARtgGgslYP30%3D&uds=AE2AFgZ2jEs7pfCtrwfpxOWhzAe2emdpQD11RWHX111dLg4MstT6_DzBLZEjqbNRM8RMBSeyoF2GvPpAT9-glyhh8DMRsF2SWNUb68W3yXyKpEs5NF2Qyc3EPe_6lLoCee3pWEK89eGo&sa=X&ved=2ahUKEwiJx5-5rrGYAxUpluEIHaSTHx8QrrQLegQIHxAB&biw=1920&bih=927&dpr=1" target="_blank" rel="noopener noreferrer" class="btn btn-crystal btn-sm">
+                ★ Give a Review
+              </a>
+            </div>
           </div>
         </div>
       </div>
@@ -596,7 +774,19 @@
       <div class="footer-links">
         <a href="tel:+918100478230">81004 78230</a>
         <a href="tel:+916289889115">062898 89115</a>
-        <a href="https://maps.app.goo.gl/XAeAqxo3godstQFXA" target="_blank" rel="noopener noreferrer">Google Maps</a>
+        <a href="https://www.instagram.com/vedanta_kpa/?hl=en" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="Instagram">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+          </svg>
+        </a>
+        <a href="https://www.facebook.com/vedantahealthstudio/" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="Facebook">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+          </svg>
+        </a>
+        <a href="https://www.google.com/maps/place/VEDANTA+HEALTH+STUDIO+KANCHRAPARA/@22.9502268,88.4333171,17z/data=!4m14!1m7!3m6!1s0x39f895639e4773a1:0xb271c4120aa230c8!2sVEDANTA+HEALTH+STUDIO+KANCHRAPARA!8m2!3d22.9502268!4d88.4358974!16s%2Fg%2F11t9nr1qmk!3m5!1s0x39f895639e4773a1:0xb271c4120aa230c8!8m2!3d22.9502268!4d88.4358974!16s%2Fg%2F11t9nr1qmk?entry=ttu" target="_blank" rel="noopener noreferrer">Google Maps</a>
       </div>
     </div>
   </footer>

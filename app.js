@@ -268,4 +268,162 @@
       admissionSuccess.hidden = false;
     });
   }
+
+  // 12. Staggered hero line reveal fallback when sibling-index() is unsupported
+  if (!CSS.supports('animation-delay: calc(sibling-index() * 0.1s)')) {
+    const heroStagger = document.getElementById('hero-stagger');
+    if (heroStagger) {
+      [...heroStagger.children].forEach((line, idx) => {
+        line.style.setProperty('--sibling-index', idx + 1);
+      });
+    }
+  }
+
+  // 13. Custom glow cursor with hover scale
+  const cursor = document.getElementById('custom-cursor');
+  const isTouchDevice = window.matchMedia('(hover: none), (pointer: coarse)').matches;
+  if (cursor && !isTouchDevice && !prefersReducedMotion) {
+    window.addEventListener(
+      'pointermove',
+      (e) => {
+        cursor.style.setProperty('--cx', `${e.clientX}px`);
+        cursor.style.setProperty('--cy', `${e.clientY}px`);
+        cursor.classList.add('is-active');
+        const hoverTarget = e.target.closest('a, button, summary, input, select, [data-tilt]');
+        cursor.classList.toggle('is-hovering', Boolean(hoverTarget));
+      },
+      { passive: true }
+    );
+    document.addEventListener('pointerleave', () => cursor.classList.remove('is-active'));
+  }
+
+  // 14. 3D tilt perspective on pricing cards
+  if (!prefersReducedMotion && !isTouchDevice) {
+    document.querySelectorAll('[data-tilt]').forEach((card) => {
+      card.addEventListener('pointermove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const px = (e.clientX - rect.left) / rect.width - 0.5;
+        const py = (e.clientY - rect.top) / rect.height - 0.5;
+        card.style.setProperty('--rx', `${(-py * 9).toFixed(2)}deg`);
+        card.style.setProperty('--ry', `${(px * 9).toFixed(2)}deg`);
+      });
+      card.addEventListener('pointerleave', () => {
+        card.style.setProperty('--rx', '0deg');
+        card.style.setProperty('--ry', '0deg');
+      });
+    });
+  }
+
+  // 15. Animated counters on scroll into view
+  const counterEls = document.querySelectorAll('[data-count]');
+  if (counterEls.length && !prefersReducedMotion) {
+    const animateCounter = (el) => {
+      const target = Number(el.getAttribute('data-count'));
+      const suffix = el.getAttribute('data-suffix') || '';
+      if (!Number.isFinite(target)) return;
+      const duration = 1100;
+      const start = performance.now();
+
+      const step = (now) => {
+        const progress = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = `${Math.round(target * eased)}${suffix}`;
+        if (progress < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    };
+
+    const counterObserver = new IntersectionObserver(
+      (entries, obs) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            animateCounter(entry.target);
+            obs.unobserve(entry.target);
+          }
+        }
+      },
+      { threshold: 0.4 }
+    );
+    counterEls.forEach((el) => counterObserver.observe(el));
+  }
+
+  // 16. Auto-scroll studio reel pause/play control (WCAG 2.2.2)
+  const reelViewport = document.getElementById('studio-reel');
+  const reelToggle = document.getElementById('reel-toggle');
+  if (reelViewport && reelToggle) {
+    reelToggle.addEventListener('click', () => {
+      const paused = reelViewport.classList.toggle('is-paused');
+      reelToggle.textContent = paused ? 'Play Reel' : 'Pause Reel';
+    });
+  }
+
+  // 16.5. Studio video Next-tap / tab switcher
+  const studioVideo = document.getElementById('studio-video');
+  const nextVideoBtn = document.getElementById('next-video-btn');
+  const videoTabs = document.querySelectorAll('.video-tab');
+  if (studioVideo && nextVideoBtn && videoTabs.length) {
+    const videos = [
+      { src: 'assets/studio-tour.mp4', poster: 'assets/studio-reception.jpg' },
+      { src: 'assets/studio-workout-2.mp4', poster: 'assets/studio-floor-1.jpg' },
+      { src: 'assets/studio-ladies-3.mp4', poster: 'assets/vedanta-facilities.jpg' },
+      { src: 'assets/studio-lifestyle-4.mp4', poster: 'assets/studio-equipment.jpg' },
+      { src: 'assets/studio-journey-5.mp4', poster: 'assets/studio-community.jpg' },
+      { src: 'assets/studio-wellness-6.mp4', poster: 'assets/vedanta-wellness-home.jpg' },
+    ];
+    let currentVideoIdx = 0;
+
+    const switchVideo = (idx) => {
+      currentVideoIdx = (idx + videos.length) % videos.length;
+      const item = videos[currentVideoIdx];
+      studioVideo.src = item.src;
+      studioVideo.poster = item.poster;
+      studioVideo.load();
+      studioVideo.play().catch(() => {});
+
+      videoTabs.forEach((tab, i) => {
+        const active = i === currentVideoIdx;
+        tab.classList.toggle('is-active', active);
+        tab.setAttribute('aria-selected', String(active));
+      });
+    };
+
+    nextVideoBtn.addEventListener('click', () => {
+      switchVideo(currentVideoIdx + 1);
+    });
+
+    videoTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const idx = Number(tab.getAttribute('data-video-index'));
+        if (Number.isFinite(idx)) switchVideo(idx);
+      });
+    });
+  }
+
+  // 17. Interactive Leaflet map (static, zero backend)
+  const mapEl = document.getElementById('studio-map');
+  if (mapEl && typeof window.L !== 'undefined') {
+    const lat = 22.9502268;
+    const lng = 88.4358974;
+    const map = window.L.map(mapEl, { scrollWheelZoom: false }).setView([lat, lng], 16);
+
+    window.L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; OpenStreetMap contributors',
+    }).addTo(map);
+
+    const pinIcon = window.L.divIcon({
+      className: 'vedanta-map-pin',
+      html: '<span class="vedanta-pin-dot"></span>',
+      iconSize: [22, 22],
+      iconAnchor: [11, 11],
+      popupAnchor: [0, -12],
+    });
+
+    window.L.marker([lat, lng], { icon: pinIcon })
+      .addTo(map)
+      .bindPopup(
+        '<strong>Vedanta Health Studio Kanchrapara</strong><br>Jora Mandir, 244/A, KGR Path, Halisahar<br><a href="https://www.google.com/maps/place/VEDANTA+HEALTH+STUDIO+KANCHRAPARA/@22.9502268,88.4333171,17z/data=!4m14!1m7!3m6!1s0x39f895639e4773a1:0xb271c4120aa230c8!2sVEDANTA+HEALTH+STUDIO+KANCHRAPARA!8m2!3d22.9502268!4d88.4358974!16s%2Fg%2F11t9nr1qmk!3m5!1s0x39f895639e4773a1:0xb271c4120aa230c8!8m2!3d22.9502268!4d88.4358974!16s%2Fg%2F11t9nr1qmk?entry=ttu" target="_blank" rel="noopener noreferrer">Open in Google Maps</a>'
+      )
+      .openPopup();
+  }
 })();
