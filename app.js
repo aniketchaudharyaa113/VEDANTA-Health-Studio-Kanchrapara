@@ -165,10 +165,10 @@
     const tags = [];
 
     if (quizState.goal === 'transform' || quizState.days === '6') {
-      planName = '12 Months Complete Transformation (₹7,499/-)';
-      dataPlan = '12 Months – ₹7,499/-';
+      planName = '12 Months Complete Transformation (₹8,499/-)';
+      dataPlan = '12 Months – ₹8,499/-';
       desc =
-        'You’re ready for a full lifestyle shift! Lock in ~₹625/month for a full year of strength, conditioning, and steady progress without interruptions.';
+        'You’re ready for a full lifestyle shift! Lock in ~₹708/month for a full year of strength, conditioning, and steady progress without interruptions.';
     } else if (quizState.days === '3' && quizState.goal !== 'weight-loss') {
       planName = '3 Months Starter Kickoff (₹2,999/-)';
       dataPlan = '3 Months – ₹2,999/-';

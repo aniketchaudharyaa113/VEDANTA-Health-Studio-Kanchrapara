@@ -286,9 +286,20 @@ select {
 }
 
 .brand-emblem {
-  inline-size: 40px;
-  block-size: 40px;
+  inline-size: 44px;
+  block-size: 44px;
   flex-shrink: 0;
+}
+
+.brand-logo-img,
+.footer-logo-img {
+  inline-size: 100%;
+  block-size: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #ffffff;
+  border: 1.5px solid rgba(5, 150, 105, 0.25);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
 }
 
 .brand-text {
@@ -816,11 +827,29 @@ select {
 }
 
 .plan-price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.65rem;
   font-family: var(--font-display);
   font-size: 2.75rem;
   font-weight: 800;
   line-height: 1;
   color: var(--text-main);
+}
+
+.price-old {
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+  opacity: 0.72;
+}
+
+.price-now {
+  display: inline-flex;
+  align-items: baseline;
 }
 
 .plan-price .currency {
@@ -1455,6 +1484,18 @@ select {
   justify-content: space-between;
   align-items: center;
   gap: 1rem;
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.footer-logo-img {
+  inline-size: 48px;
+  block-size: 48px;
+  flex-shrink: 0;
 }
 
 .footer-inner p {
